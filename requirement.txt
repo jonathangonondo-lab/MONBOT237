@@ -1,0 +1,9 @@
+python-telegram-bot[webhooks]==20.7
+requests
+groq
+apscheduler==3.10.4
+pytz
+tzdata
+google-api-python-client
+google-auth
+tavily-python
