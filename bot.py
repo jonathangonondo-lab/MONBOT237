@@ -2,8 +2,10 @@ import os
 import logging
 import requests
 import asyncio
+import threading
 from datetime import datetime, date
 from zoneinfo import ZoneInfo
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
@@ -188,6 +190,21 @@ async def loop_7h(app):
             logger.error(f"Loop 7h error: {e}")
             await asyncio.sleep(60)
 
+# ---------- FAKE WEB SERVER FOR RENDER FREE ----------
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot is running")
+    def log_message(self, format, *args):
+        return
+
+def start_web_server():
+    port = int(os.getenv("PORT", 10000))
+    server = HTTPServer(("0.0.0.0", port), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    logger.info(f"Web server started on port {port}")
+
 # ---------- MAIN ----------
 async def post_init(app):
     asyncio.create_task(loop_7h(app))
@@ -196,6 +213,7 @@ def main():
     if not BOT_TOKEN:
         logger.error("BOT_TOKEN missing!")
         return
+    start_web_server()
     app = Application.builder().token(BOT_TOKEN).post_init(post_init).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("aide", aide))
