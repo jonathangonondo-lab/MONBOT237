@@ -212,5 +212,22 @@ async def main():
     while True:
         await asyncio.sleep(3600)
 
+# ---------- MAIN ----------
+async def post_init(app):
+    asyncio.create_task(boucle_7h(app))
+
+def main():
+    if not BOT_TOKEN:
+        logger.error("BOT_TOKEN manquant !")
+        return
+    app = Application.builder().token(BOT_TOKEN).post_init(post_init).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("aide", aide))
+    app.add_handler(CommandHandler("matchs", matchs))
+    app.add_handler(CommandHandler("prono", prono))
+
+    logger.info("Bot demarre en polling...")
+    app.run_polling(drop_pending_updates=True)
+
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
