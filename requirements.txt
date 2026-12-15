@@ -1,4 +1,4 @@
-python-telegram-bot==21.4
+python-telegram-bot==22.3
 requests==2.31.0
-groq==0.13.1
+groq==1.7.0
 httpx==0.28.1
