@@ -78,7 +78,7 @@ def ask_groq(prompt):
         return "AI unavailable (GROQ_API_KEY missing)."
     try:
         chat = groq_client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[{"role": "user", "content": prompt}],
             temperature=0.3,
             max_tokens=800
